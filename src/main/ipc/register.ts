@@ -27,6 +27,16 @@ import { handleNotificationShow } from './notification-handlers';
 import { handleAiCancel, handleAiComplete } from './ai-handlers';
 import { handleDndBlessAndResolve, handleDndResolvePaths } from './dnd-handlers';
 import { handleFsList, handleFsRead, handleFsStat, handleFsWrite } from './fs-handlers';
+import {
+  handlePassportHistoryClear,
+  handlePassportHistoryDelete,
+  handlePassportHistoryList,
+  handlePassportHistoryOpen,
+  handlePassportPrint,
+  handlePassportProcess,
+  handlePassportSave,
+  handlePassportSaveAll,
+} from './passport-handlers';
 
 export function registerAllIPC(): void {
   ipcMain.handle(IPC.APP_GET_INFO, handleAppGetInfo);
@@ -58,4 +68,12 @@ export function registerAllIPC(): void {
   ipcMain.handle(IPC.FS_WRITE, handleFsWrite);
   ipcMain.handle(IPC.FS_LIST, handleFsList);
   ipcMain.handle(IPC.FS_STAT, handleFsStat);
+  ipcMain.handle(IPC.PASSPORT_PROCESS, handlePassportProcess);
+  ipcMain.handle(IPC.PASSPORT_SAVE, handlePassportSave);
+  ipcMain.handle(IPC.PASSPORT_SAVE_ALL, handlePassportSaveAll);
+  ipcMain.handle(IPC.PASSPORT_PRINT, handlePassportPrint);
+  ipcMain.handle(IPC.PASSPORT_HISTORY_LIST, handlePassportHistoryList);
+  ipcMain.handle(IPC.PASSPORT_HISTORY_OPEN, handlePassportHistoryOpen);
+  ipcMain.handle(IPC.PASSPORT_HISTORY_DELETE, handlePassportHistoryDelete);
+  ipcMain.handle(IPC.PASSPORT_HISTORY_CLEAR, handlePassportHistoryClear);
 }

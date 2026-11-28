@@ -11,11 +11,27 @@ files:
   - out/**/*
   - package.json
 
+# sharp and onnxruntime-node load native binaries, which cannot run from inside the asar archive.
+asarUnpack:
+  - node_modules/sharp/**
+  - node_modules/@img/**
+  - node_modules/onnxruntime-node/**
+
+# Offline models for the Passport Photo screen (face detection and portrait matting).
+extraResources:
+  - from: resources/models
+    to: models
+
 # No auto-update feed in this starter. Builds are local, unsigned installers.
 publish: null
 
 # ----- Windows -----
 win:
+  # onnxruntime-node ships binaries for every OS; keep only the Windows x64 ones.
+  files:
+    - '!node_modules/onnxruntime-node/bin/napi-v6/darwin/**'
+    - '!node_modules/onnxruntime-node/bin/napi-v6/linux/**'
+    - '!node_modules/onnxruntime-node/bin/napi-v6/win32/arm64/**'
   target:
     - target: nsis
       arch: [x64]
@@ -31,6 +47,9 @@ nsis:
 
 # ----- macOS (unsigned; Gatekeeper will ask the user to confirm on first open) -----
 mac:
+  files:
+    - '!node_modules/onnxruntime-node/bin/napi-v6/linux/**'
+    - '!node_modules/onnxruntime-node/bin/napi-v6/win32/**'
   target:
     - target: dmg
       arch: [arm64, x64]

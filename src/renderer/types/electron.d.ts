@@ -26,6 +26,20 @@ import type {
   FsStatResponse,
   FsWriteRequest,
   FsWriteResponse,
+  PassportHistoryClearResponse,
+  PassportHistoryDeleteRequest,
+  PassportHistoryDeleteResponse,
+  PassportHistoryListResponse,
+  PassportHistoryOpenRequest,
+  PassportHistoryOpenResponse,
+  PassportPrintRequest,
+  PassportPrintResponse,
+  PassportProcessRequest,
+  PassportProcessResponse,
+  PassportSaveAllRequest,
+  PassportSaveAllResponse,
+  PassportSaveRequest,
+  PassportSaveResponse,
   LogSendRequest,
   MenuActionEvent,
   MenuShowWindowMenuRequest,
@@ -88,6 +102,14 @@ export interface ElectronAPI {
   fsWrite: (data: FsWriteRequest) => Promise<FsWriteResponse>;
   fsList: (data: FsListRequest) => Promise<FsListResponse>;
   fsStat: (data: FsStatRequest) => Promise<FsStatResponse>;
+  passportProcess: (data: PassportProcessRequest) => Promise<PassportProcessResponse>;
+  passportSave: (data: PassportSaveRequest) => Promise<PassportSaveResponse>;
+  passportSaveAll: (data: PassportSaveAllRequest) => Promise<PassportSaveAllResponse>;
+  passportPrint: (data: PassportPrintRequest) => Promise<PassportPrintResponse>;
+  passportHistoryList: () => Promise<PassportHistoryListResponse>;
+  passportHistoryOpen: (data: PassportHistoryOpenRequest) => Promise<PassportHistoryOpenResponse>;
+  passportHistoryDelete: (data: PassportHistoryDeleteRequest) => Promise<PassportHistoryDeleteResponse>;
+  passportHistoryClear: () => Promise<PassportHistoryClearResponse>;
 }
 
 declare global {

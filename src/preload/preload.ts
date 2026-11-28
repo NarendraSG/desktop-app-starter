@@ -53,6 +53,20 @@ import type {
   FsStatResponse,
   FsWriteRequest,
   FsWriteResponse,
+  PassportHistoryClearResponse,
+  PassportHistoryDeleteRequest,
+  PassportHistoryDeleteResponse,
+  PassportHistoryListResponse,
+  PassportHistoryOpenRequest,
+  PassportHistoryOpenResponse,
+  PassportPrintRequest,
+  PassportPrintResponse,
+  PassportProcessRequest,
+  PassportProcessResponse,
+  PassportSaveAllRequest,
+  PassportSaveAllResponse,
+  PassportSaveRequest,
+  PassportSaveResponse,
 } from '@shared/ipc/types';
 
 const api = {
@@ -200,6 +214,30 @@ const api = {
   fsList: (data: FsListRequest): Promise<FsListResponse> => ipcRenderer.invoke(IPC.FS_LIST, data),
 
   fsStat: (data: FsStatRequest): Promise<FsStatResponse> => ipcRenderer.invoke(IPC.FS_STAT, data),
+
+  passportProcess: (data: PassportProcessRequest): Promise<PassportProcessResponse> =>
+    ipcRenderer.invoke(IPC.PASSPORT_PROCESS, data),
+
+  passportSave: (data: PassportSaveRequest): Promise<PassportSaveResponse> =>
+    ipcRenderer.invoke(IPC.PASSPORT_SAVE, data),
+
+  passportSaveAll: (data: PassportSaveAllRequest): Promise<PassportSaveAllResponse> =>
+    ipcRenderer.invoke(IPC.PASSPORT_SAVE_ALL, data),
+
+  passportPrint: (data: PassportPrintRequest): Promise<PassportPrintResponse> =>
+    ipcRenderer.invoke(IPC.PASSPORT_PRINT, data),
+
+  passportHistoryList: (): Promise<PassportHistoryListResponse> =>
+    ipcRenderer.invoke(IPC.PASSPORT_HISTORY_LIST),
+
+  passportHistoryOpen: (data: PassportHistoryOpenRequest): Promise<PassportHistoryOpenResponse> =>
+    ipcRenderer.invoke(IPC.PASSPORT_HISTORY_OPEN, data),
+
+  passportHistoryDelete: (data: PassportHistoryDeleteRequest): Promise<PassportHistoryDeleteResponse> =>
+    ipcRenderer.invoke(IPC.PASSPORT_HISTORY_DELETE, data),
+
+  passportHistoryClear: (): Promise<PassportHistoryClearResponse> =>
+    ipcRenderer.invoke(IPC.PASSPORT_HISTORY_CLEAR),
 
 };
 

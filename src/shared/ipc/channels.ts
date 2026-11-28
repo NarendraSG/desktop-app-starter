@@ -35,6 +35,14 @@ export const IPC = {
   FS_WRITE: 'fs:write',
   FS_LIST: 'fs:list',
   FS_STAT: 'fs:stat',
+  PASSPORT_PROCESS: 'passport:process',
+  PASSPORT_SAVE: 'passport:save',
+  PASSPORT_SAVE_ALL: 'passport:save-all',
+  PASSPORT_PRINT: 'passport:print',
+  PASSPORT_HISTORY_LIST: 'passport:history-list',
+  PASSPORT_HISTORY_OPEN: 'passport:history-open',
+  PASSPORT_HISTORY_DELETE: 'passport:history-delete',
+  PASSPORT_HISTORY_CLEAR: 'passport:history-clear',
 } as const;
 
 export type IpcChannel = (typeof IPC)[keyof typeof IPC];

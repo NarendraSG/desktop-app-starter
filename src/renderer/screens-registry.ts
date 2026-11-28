@@ -1,9 +1,10 @@
 import type { LucideIcon } from 'lucide-react';
-import { Home, Folder, Sparkles, LayoutGrid, Settings } from 'lucide-react';
+import { Home, Folder, Sparkles, LayoutGrid, Settings, ScanFace } from 'lucide-react';
 import { HomeScreen } from '@features/home/components/HomeScreen';
 import { ExplorerScreen } from '@features/explorer/components/ExplorerScreen';
 import { AiScreen } from '@features/ai/components/AiScreen';
 import { ComponentsGalleryScreen } from '@features/components-gallery/components/ComponentsGalleryScreen';
+import { PassportScreen } from '@features/passport/components/PassportScreen';
 import { SettingsScreen } from '@features/settings/components/SettingsScreen';
 
 export type ScreenSection = 'main' | 'bottom';
@@ -28,6 +29,7 @@ export interface ScreenDef {
 
 export const SCREENS: readonly ScreenDef[] = [
   { id: 'home', label: 'Home', icon: Home, section: 'main', Component: HomeScreen },
+  { id: 'passport', label: 'Passport Photo', icon: ScanFace, section: 'main', Component: PassportScreen },
   { id: 'explorer', label: 'Explorer', icon: Folder, section: 'main', Component: ExplorerScreen },
   { id: 'ai', label: 'AI', icon: Sparkles, section: 'main', Component: AiScreen },
   {

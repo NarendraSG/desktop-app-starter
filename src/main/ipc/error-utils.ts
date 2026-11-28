@@ -24,6 +24,12 @@ const ALLOWED_ERROR_MESSAGES = new Set<string>([
   'Failed to resolve paths',
   'Failed to resolve dropped file',
   'Failed to add recent file',
+  'Unsupported or corrupt image',
+  'Image is too large',
+  'Photo is larger than the sheet',
+  'Result expired, process the photo again',
+  'Printing failed',
+  'History entry not found',
 ]);
 
 /**

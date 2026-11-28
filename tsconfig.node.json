@@ -15,6 +15,7 @@
     "src/shared/ai/**/*",
     "src/shared/env/**/*",
     "src/shared/ipc/**/*",
+    "src/shared/passport/**/*",
     "src/shared/types/**/*",
     "src/shared/validation/**/*",
     "src/logging/**/*",

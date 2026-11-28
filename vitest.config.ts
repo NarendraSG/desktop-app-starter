@@ -13,6 +13,8 @@ export default defineConfig({
   },
   test: {
     environment: 'node',
+    // onnxruntime-node (native) hangs inside vitest's default worker threads.
+    pool: 'forks',
     include: ['src/**/__tests__/**/*.test.{ts,tsx}'],
   },
 });

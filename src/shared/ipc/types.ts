@@ -88,6 +88,28 @@ export type {
   FsStatResponse,
 } from './fs-types';
 
+export type {
+  PassportHistoryClearResponse,
+  PassportHistoryDeleteRequest,
+  PassportHistoryDeleteResponse,
+  PassportHistoryEntry,
+  PassportHistoryItem,
+  PassportHistoryListResponse,
+  PassportHistoryOpenRequest,
+  PassportHistoryOpenResponse,
+  PassportOptions,
+  PassportPrintRequest,
+  PassportPrintResponse,
+  PassportProcessRequest,
+  PassportProcessResponse,
+  PassportSaveAllRequest,
+  PassportSaveAllResponse,
+  PassportSaveRequest,
+  PassportSaveResponse,
+  PassportCheck,
+  PassportCheckStatus,
+} from './passport-types';
+
 export interface SettingsGetRequest<K extends AppSettingKey = AppSettingKey> {
   key: K;
 }
